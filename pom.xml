@@ -11,10 +11,10 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.gigworker.finance</groupId>
-    <artifactId>gig-worker-finance</artifactId>
+    <groupId>com.takehome</groupId>
+    <artifactId>take-home</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>Gig Worker Finance Planner</name>
+    <name>Take Home</name>
     <description>Finance tracking and daily earning projections for gig workers</description>
 
     <properties>
@@ -57,7 +57,7 @@
             <id>karate</id>
             <dependencies>
                 <dependency>
-                    <groupId>com.intuit.karate</groupId>
+                    <groupId>io.karatelabs</groupId>
                     <artifactId>karate-junit5</artifactId>
                     <version>${karate.version}</version>
                     <scope>test</scope>

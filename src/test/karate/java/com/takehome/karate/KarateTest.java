@@ -1,4 +1,4 @@
-package com.gigworker.finance.karate;
+package com.takehome.karate;
 
 import com.intuit.karate.junit5.Karate;
 

@@ -1,4 +1,4 @@
-# Gig Worker Finance Planner
+# Take Home
 
 A planning space for an app that helps gig workers understand their finances and projected daily earnings. Product features and UI direction are intentionally open while the product vision is being defined.
 

@@ -1,12 +1,12 @@
-package com.gigworker.finance;
+package com.takehome;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class GigWorkerFinanceApplication {
+public class TakeHomeApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(GigWorkerFinanceApplication.class, args);
+        SpringApplication.run(TakeHomeApplication.class, args);
     }
 }

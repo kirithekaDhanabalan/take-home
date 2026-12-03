@@ -6,6 +6,7 @@ An app for gig workers focused on their finances and projected daily earnings. D
 
 ## Technology direction
 
+- Repository and project identity: `take-home` (`com.takehome` Java package and Maven coordinates `com.takehome:take-home`).
 - Java and Spring Boot for the backend.
 - MySQL as the initial database.
 - The database may change to another relational or NoSQL database. Keep domain rules independent of persistence technology; use repository boundaries and avoid leaking vendor-specific assumptions into business logic.
