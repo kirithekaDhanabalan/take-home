@@ -1,54 +1,84 @@
 # Take Home
 
-A backend-first app foundation for gig workers to record actual shift earnings and review historical income summaries. Projection calculations and the UI are planned for later work.
+A backend-first app for gig workers to record shift earnings and review historical income summaries. Projection calculations and the UI are planned for later work.
 
-## Starting technical direction
+## Run locally
 
-- Backend: Java with Spring Boot
-- Initial database: MySQL
-- Persistence design: keep business rules independent of database-specific details, with persistence behind interfaces/adapters so another relational or NoSQL store can be evaluated later.
-- Build: Maven; JUnit is the default Java test framework, and Karate is enabled with the `karate` Maven profile.
-- Authentication: Keycloak OIDC bearer tokens; the API stores worker profiles keyed by the verified token subject.
-- Local infrastructure: Docker Compose starts MySQL and a development-only Keycloak realm.
-- UI: to be shaped with the product vision; framework, platform, and visual style are undecided.
+### Prerequisites
 
-## Build and test
+- Java 21
+- Maven
+- Docker Compose
 
-- `mvn test` runs the default JUnit test suite.
-- MySQL persistence tests use Testcontainers and are skipped when Docker is unavailable.
-- `mvn -Pkarate test` starts the real API in-process with an in-memory H2 database and test-only mock bearer tokens, so the feature suite runs without Docker, MySQL, Keycloak, or a separately started API.
-- For manual development against MySQL and Keycloak, start dependencies with `docker compose up -d mysql keycloak`, wait until ready, then run the API with `mvn spring-boot:run`.
+### Start the API
 
-The Karate profile's `worker-one` and `worker-two` bearer tokens are accepted only by test-only security configuration and are not real OIDC credentials. The local Keycloak realm also includes development-only users and passwords. Do not reuse them outside local development. Production OIDC issuer and MySQL credentials must be supplied through environment variables.
+1. Start MySQL and Keycloak:
 
-## Income tracking API
+   ```sh
+   docker compose up -d mysql keycloak
+   ```
 
-- `PUT` and `GET /api/v1/me/profile` configure and retrieve the worker's ISO currency and time zone.
-- `/api/v1/shifts` supports create, read, update, delete, and date-range listing for manually entered shifts.
-- `GET /api/v1/income/summary?from=YYYY-MM-DD&to=YYYY-MM-DD&groupBy=DAY|WEEK|MONTH|YEAR` returns period earnings, hours, recorded distance, and weighted gross-per-hour/km rates. Weeks begin Monday.
-- Every route requires a valid Keycloak-issued bearer token. A worker can access only their own profile and shifts.
-- A worker's currency cannot change while any shifts exist, so historical totals remain in one currency. Their time zone can be changed.
+2. Wait until MySQL is healthy and Keycloak is ready. You can check MySQL with `docker compose ps` and Keycloak with:
 
-Karate runner code, feature files, and feature-specific data live under `src/test/karate`. Keep fixtures beside the feature that uses them.
+   ```sh
+   curl --fail --silent --show-error http://localhost:8081/realms/take-home/.well-known/openid-configuration
+   ```
 
-See [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) for current assumptions and open product decisions, [TASK_TRACKER.md](TASK_TRACKER.md) for planned work, and [AGENTS.md](AGENTS.md) for repository working rules.
+3. Start Spring Boot:
 
-## Future planning questions
+   ```sh
+   mvn spring-boot:run
+   ```
 
-As the vision takes shape, capture decisions about:
+The API listens on `http://localhost:8080`. Local defaults connect to the Compose MySQL database and use the `http://localhost:8081/realms/take-home` OIDC issuer. Override `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, or `OIDC_ISSUER_URI` through environment variables when using different local services.
 
-1. **Users and jobs:** who the app serves, where they work, and the work patterns it needs to support.
-2. **Earnings projection:** what inputs affect a projection, how it is calculated, and how uncertainty is shown.
-3. **Finance scope:** which income, costs, taxes, savings, or cash-flow needs belong in the first release.
-4. **Data and privacy:** what is entered or imported, where it comes from, and what must be protected.
-5. **Experience:** primary screens, daily workflow, accessibility, and visual direction.
-6. **Release shape:** first useful version, integrations, and what can wait.
+The imported Keycloak realm has development-only users, including `worker-one` / `worker-one-dev-password`. Use these only for local development. Request a token with:
 
-## Decisions log
+```sh
+curl --request POST \
+  http://localhost:8081/realms/take-home/protocol/openid-connect/token \
+  --header 'Content-Type: application/x-www-form-urlencoded' \
+  --data-urlencode 'grant_type=password' \
+  --data-urlencode 'client_id=take-home-api' \
+  --data-urlencode 'username=worker-one' \
+  --data-urlencode 'password=worker-one-dev-password'
+```
 
-| Topic | Current direction | Status |
-| --- | --- | --- |
-| Backend | Java / Spring Boot | Starting point |
-| Database | MySQL | Initial choice; keep persistence replaceable |
-| UI | Not chosen | Awaiting product vision |
+Copy the returned `access_token` into an `Authorization: Bearer <token>` header. Set up the worker profile before creating shifts:
 
+```sh
+curl --request PUT http://localhost:8080/api/v1/me/profile \
+  --header 'Authorization: Bearer <token>' \
+  --header 'Content-Type: application/json' \
+  --data '{"currency":"USD","timeZone":"UTC"}'
+```
+
+Replace the sample currency and time zone with the worker's values.
+
+Stop the local services with `docker compose down`. Named database volumes are retained.
+
+## Test
+
+```sh
+mvn test
+mvn -Pkarate test
+```
+
+`mvn test` runs JUnit tests. The MySQL persistence test uses Testcontainers and is skipped if Docker is unavailable. The Karate profile starts the real API in-process with H2 and test-only mock bearer tokens, so it does not require Docker, MySQL, Keycloak, or a separately started API. Those mock tokens do not test Keycloak token validation.
+
+## Current API
+
+- `GET` and `PUT /api/v1/me/profile` read or configure the worker's ISO currency and time zone.
+- `/api/v1/shifts` supports create, read, update, delete, and date-range listing of manually entered shifts.
+- `GET /api/v1/income/summary?from=YYYY-MM-DD&to=YYYY-MM-DD&groupBy=DAY|WEEK|MONTH|YEAR` returns period earnings, hours, recorded distance, and weighted gross-per-hour/km rates. Weeks start Monday.
+- All routes require an authenticated worker. Profile and shift access is scoped to the verified OIDC subject.
+
+Multi-role work profiles (platform plus work type) are planned; the current API has one optional platform label per shift and combines a worker's shifts in summaries. See [TASK_TRACKER.md](TASK_TRACKER.md).
+
+## Project docs
+
+- [CONTRIBUTING.md](CONTRIBUTING.md) — change and test workflow
+- [ARCHITECTURE.md](ARCHITECTURE.md) — components and current income data flow
+- [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) — product assumptions and open decisions
+- [TASK_TRACKER.md](TASK_TRACKER.md) — planned work
+- [AGENTS.md](AGENTS.md) — repository working rules

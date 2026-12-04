@@ -27,12 +27,23 @@ An app for gig workers focused on their finances and projected daily earnings. D
 - A worker's currency cannot change while any shifts exist, preventing mixed-currency summaries; it can be changed after all shifts are deleted. Their time zone remains editable.
 - The initial API is backend-only. Projection logic and chart UI remain later work.
 
+## Multi-role worker direction (planned)
+
+- A worker can have multiple work profiles. Each profile represents one platform plus one work type, such as food delivery, cab/passenger driving, or bike taxi. The work-type catalog will include standard categories plus an `Other` option with a custom label; the exact categories remain to be finalized.
+- Each shift will belong to one work profile and may record a vehicle type and optional nickname for that shift, rather than requiring a registered vehicle account.
+- Shift entry will remain totals-based: the worker chooses the reporting date and enters that profile's online/available hours, app-reported work kilometres, and earnings. Completed trip/order count is optional.
+- Gross earnings will include base earnings, incentives, bonuses, and tips as separate components. Cash versus app-reported earnings, completed-unit rate metrics, vehicle-level summaries, payout dates, platform fees/adjustments, cancellations, reimbursements, and operating costs are not yet defined.
+- Analytics should show both worker-wide totals and breakdowns by work profile/platform. Profile hours can overlap across apps, so combined hours may double-count elapsed time and must be labeled as summed app availability, not unique clock time.
+- Payout/settlement tracking, expense and net-income analysis, imports, projection logic, and chart UI are later scope.
+
 ## Product decisions still open
 
-- Target worker types, markets, and default UI needs.
+- Target markets/currencies and exact standard work-type categories.
 - Inputs, method, and confidence/range shown for daily earning projections.
-- Whether to add expense, tax, savings, or cash-flow tracking beyond income records.
-- Platform imports, privacy, and retention requirements.
+- Treatment of cash versus app-reported income, platform fees, adjustments, cancellations, reimbursements, and settlement timing.
+- Whether to calculate gross per completed trip/order and add vehicle-level summaries.
+- Platform imports, production privacy, and retention requirements.
+- Whether/when to add tax, savings, and broader cash-flow features beyond later expense/net-income tracking.
 - Main user workflows, UI platform, and visual direction.
 
 Update this file when the product owner resolves an open decision or the architecture changes.
