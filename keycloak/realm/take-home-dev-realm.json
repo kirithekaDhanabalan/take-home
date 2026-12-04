@@ -1,0 +1,35 @@
+{
+  "realm": "take-home",
+  "enabled": true,
+  "clients": [
+    {
+      "clientId": "take-home-api",
+      "name": "Take Home API local tests",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "redirectUris": ["http://localhost/*"],
+      "webOrigins": ["http://localhost"]
+    }
+  ],
+  "users": [
+    {
+      "username": "worker-one",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        { "type": "password", "value": "worker-one-dev-password", "temporary": false }
+      ]
+    },
+    {
+      "username": "worker-two",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        { "type": "password", "value": "worker-two-dev-password", "temporary": false }
+      ]
+    }
+  ]
+}
