@@ -10,7 +10,7 @@ An app for gig workers focused on their finances and projected daily earnings. D
 - Java and Spring Boot for the backend.
 - MySQL as the initial database.
 - The database may change to another relational or NoSQL database. Keep domain rules independent of persistence technology; use repository boundaries and avoid leaking vendor-specific assumptions into business logic.
-- A UI is part of the project, but platform, framework, and visual design are undecided.
+- A desktop-first income tracking UI is planned. `UI_PLAN.md` contains a proposed dashboard wireframe, forest-green/amber palette, and Inter typography for product review; these are recommendations pending approval. Frontend platform/framework and mobile UI remain undecided/out of scope for the first UI.
 - Maven is the build tool.
 - JUnit is the default Java test framework. Karate is available through the `karate` Maven profile for feature-oriented API/flow tests.
 - Authentication uses Keycloak OIDC bearer tokens; API data is scoped to the token subject through an internal worker profile.

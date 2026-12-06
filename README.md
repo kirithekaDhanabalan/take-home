@@ -79,6 +79,8 @@ Multi-role work profiles (platform plus work type) are planned; the current API 
 
 - [CONTRIBUTING.md](CONTRIBUTING.md) — change and test workflow
 - [ARCHITECTURE.md](ARCHITECTURE.md) — components and current income data flow
+- [UI_PLAN.md](UI_PLAN.md) — proposed first UI wireframe and visual direction for review
+- [ui-wireframe.html](ui-wireframe.html) — clickable, sample-data-only HTML prototype
 - [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) — product assumptions and open decisions
 - [TASK_TRACKER.md](TASK_TRACKER.md) — planned work
 - [AGENTS.md](AGENTS.md) — repository working rules

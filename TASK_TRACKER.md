@@ -13,6 +13,8 @@
 - [ ] Decide whether optional completed trips/orders should drive gross-per-unit metrics and whether summaries need vehicle-level breakdowns.
 - [ ] Decide how to handle cash versus app-reported earnings, platform fees, cancellations, reimbursements, and other adjustments.
 - [ ] Choose the UI platform, framework, and visual direction.
+- [ ] Review and approve the first desktop income tracking dashboard wireframe and proposed visual direction in `UI_PLAN.md` before implementation.
+- [x] Create a standalone clickable HTML prototype with sample data for review before selecting a frontend framework.
 - [ ] Decide production privacy and data retention requirements.
 
 ## Foundation
@@ -29,6 +31,7 @@
 - [ ] Extend shift entry with profile-specific online hours, work kilometres, optional vehicle type/nickname, completed trips/orders, and tips.
 - [ ] Add combined and profile/platform-filtered summaries; label combined hours so overlapping app availability is not mistaken for elapsed time.
 - [ ] Add JUnit and feature-oriented Karate coverage for multiple profiles, mixed same-day work, optional trip counts, tips, and profile-specific rates.
+- [ ] After UI plan approval, select a frontend framework and implement the desktop income overview, shift entry, and shift history against the existing API.
 - [ ] Later: plan payouts/settlements, operating expenses and net income, platform imports, and profile-aware projections.
 
 Update this tracker as work is added, completed, deferred, or re-scoped.
