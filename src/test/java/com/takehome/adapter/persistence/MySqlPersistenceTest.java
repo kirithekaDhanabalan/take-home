@@ -42,17 +42,18 @@ class MySqlPersistenceTest {
 
     @Test
     void migratesAndScopesShiftReadsToTheWorker() {
-        assertEquals(1, flyway.info().applied().length);
+        assertEquals(2, flyway.info().applied().length);
         WorkerProfile first = profiles.save(new WorkerProfile(UUID.randomUUID(), "worker-a", "USD", ZoneId.of("UTC")));
         WorkerProfile second = profiles.save(new WorkerProfile(UUID.randomUUID(), "worker-b", "EUR", ZoneId.of("Europe/Paris")));
         IncomeShift shift = new IncomeShift(UUID.randomUUID(), first.id(), LocalDate.of(2026, 7, 8),
-                new BigDecimal("2.5"), new BigDecimal("12.3"), "Example Platform",
+                java.time.LocalTime.of(9, 0), java.time.LocalTime.of(11, 30), new BigDecimal("2.5"), new BigDecimal("12.3"), "Example Platform",
                 new BigDecimal("40.00"), new BigDecimal("5.00"), new BigDecimal("2.00"));
         shifts.save(shift);
 
         assertTrue(shifts.findByIdAndWorker(shift.id(), first.id()).isPresent());
         assertFalse(shifts.findByIdAndWorker(shift.id(), second.id()).isPresent());
         assertEquals(1, shifts.findByWorkerAndDateRange(first.id(), shift.workDate(), shift.workDate()).size());
+        assertEquals(java.time.LocalTime.of(9, 0), shifts.findByIdAndWorker(shift.id(), first.id()).orElseThrow().startTime());
         assertTrue(shifts.findByWorkerAndDateRange(second.id(), shift.workDate(), shift.workDate()).isEmpty());
     }
 }

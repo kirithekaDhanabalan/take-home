@@ -26,6 +26,8 @@ class JpaIncomeShiftRepository implements IncomeShiftRepository {
         entity.id = shift.id().toString();
         entity.workerProfile = profiles.getReferenceById(shift.workerProfileId().toString());
         entity.workDate = shift.workDate();
+        entity.startTime = shift.startTime();
+        entity.endTime = shift.endTime();
         entity.workedHours = shift.workedHours();
         entity.distanceKm = shift.distanceKm();
         entity.platform = shift.platform();
@@ -60,7 +62,7 @@ class JpaIncomeShiftRepository implements IncomeShiftRepository {
 
     private static IncomeShift toDomain(IncomeShiftEntity entity) {
         return new IncomeShift(UUID.fromString(entity.id), UUID.fromString(entity.workerProfile.id), entity.workDate,
-                entity.workedHours, entity.distanceKm, entity.platform, entity.baseEarnings,
+                entity.startTime, entity.endTime, entity.workedHours, entity.distanceKm, entity.platform, entity.baseEarnings,
                 entity.incentives, entity.bonuses);
     }
 }

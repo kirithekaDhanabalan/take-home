@@ -67,7 +67,7 @@ class IncomeSummaryServiceTest {
     }
 
     private static IncomeShift shift(LocalDate date, String base, String incentive, String bonus, String km, String hours) {
-        return new IncomeShift(UUID.randomUUID(), WORKER_ID, date, new BigDecimal(hours),
+        return new IncomeShift(UUID.randomUUID(), WORKER_ID, date, null, null, new BigDecimal(hours),
                 km == null ? null : new BigDecimal(km), null, new BigDecimal(base),
                 new BigDecimal(incentive), new BigDecimal(bonus));
     }

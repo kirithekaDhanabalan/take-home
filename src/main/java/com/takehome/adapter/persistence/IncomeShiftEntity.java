@@ -10,6 +10,7 @@ import jakarta.persistence.Table;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalTime;
 
 @Entity
 @Table(name = "income_shift")
@@ -24,6 +25,12 @@ class IncomeShiftEntity {
 
     @Column(name = "work_date", nullable = false)
     LocalDate workDate;
+
+    @Column(name = "start_time")
+    LocalTime startTime;
+
+    @Column(name = "end_time")
+    LocalTime endTime;
 
     @Column(name = "worked_hours", nullable = false, precision = 10, scale = 3)
     BigDecimal workedHours;

@@ -9,12 +9,14 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.List;
 import java.util.UUID;
 
 @Service
 @Transactional
 public class IncomeShiftService {
+    private static final BigDecimal SHIFT_GROSS_LIMIT = new BigDecimal("100000");
     private final WorkerProfileRepository profiles;
     private final IncomeShiftRepository shifts;
 
@@ -25,6 +27,7 @@ public class IncomeShiftService {
 
     public IncomeShift create(String subject, ShiftValues values) {
         WorkerProfile profile = requireProfile(subject);
+        validateGrossLimit(values);
         return shifts.save(toShift(UUID.randomUUID(), profile.id(), values));
     }
 
@@ -45,6 +48,7 @@ public class IncomeShiftService {
 
     public IncomeShift update(String subject, UUID shiftId, ShiftValues values) {
         WorkerProfile profile = requireProfile(subject);
+        validateGrossLimit(values);
         shifts.findByIdAndWorker(shiftId, profile.id()).orElseThrow(ShiftNotFoundException::new);
         return shifts.save(toShift(shiftId, profile.id(), values));
     }
@@ -60,12 +64,24 @@ public class IncomeShiftService {
     }
 
     private static IncomeShift toShift(UUID id, UUID workerId, ShiftValues values) {
-        return new IncomeShift(id, workerId, values.workDate(), values.workedHours(), values.distanceKm(),
+        BigDecimal workedHours = values.startTime() != null
+                ? IncomeShift.calculateWorkedHours(values.workDate(), values.startTime(), values.endTime())
+                : values.workedHours();
+        return new IncomeShift(id, workerId, values.workDate(), values.startTime(), values.endTime(), workedHours, values.distanceKm(),
                 values.platform(), values.baseEarnings(), values.incentives(), values.bonuses());
+    }
+
+    private static void validateGrossLimit(ShiftValues values) {
+        BigDecimal gross = values.baseEarnings().add(values.incentives()).add(values.bonuses());
+        if (gross.compareTo(SHIFT_GROSS_LIMIT) > 0) {
+            throw new ShiftGrossLimitExceededException();
+        }
     }
 
     public record ShiftValues(
             LocalDate workDate,
+            LocalTime startTime,
+            LocalTime endTime,
             BigDecimal workedHours,
             BigDecimal distanceKm,
             String platform,

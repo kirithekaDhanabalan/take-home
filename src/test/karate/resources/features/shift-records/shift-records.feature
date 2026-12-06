@@ -117,3 +117,54 @@ Feature: Worker-owned income shift records
       """
     When method post
     Then status 400
+
+  Scenario: Calculate an overnight shift duration from start and end times
+    Given request
+      """
+      {
+        "workDate": "#(workDate)",
+        "startTime": "22:00:00",
+        "endTime": "02:30:00",
+        "platform": "Night delivery",
+        "baseEarnings": 420,
+        "incentives": 20,
+        "bonuses": 10
+      }
+      """
+    When method post
+    Then status 201
+    And match response.workDate == workDate
+    And match response.startTime == '22:00:00'
+    And match response.endTime == '02:30:00'
+    And match response.workedHours == 4.5
+    And match response.grossEarnings == 450
+
+  Scenario: Reject an hourly duration over 24 hours
+    Given request
+      """
+      {
+        "workDate": "#(workDate)",
+        "workedHours": 24.001,
+        "baseEarnings": 100,
+        "incentives": 0,
+        "bonuses": 0
+      }
+      """
+    When method post
+    Then status 400
+
+  Scenario: Reject shift gross above one lakh in profile currency
+    Given request
+      """
+      {
+        "workDate": "#(workDate)",
+        "startTime": "09:00:00",
+        "endTime": "10:00:00",
+        "baseEarnings": 100000,
+        "incentives": 0.01,
+        "bonuses": 0
+      }
+      """
+    When method post
+    Then status 400
+    And match response.code == 'shift_gross_limit_exceeded'

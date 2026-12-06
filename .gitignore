@@ -1,7 +1,21 @@
-target/
+# Maven build output
+/target/
+ui/node_modules/
+ui/dist/
+ui/.vite/
+
+# IDE files
 .idea/
 .vscode/
 *.iml
+
+# macOS
 .DS_Store
+
+# Local environment and secrets
 .env
+.env.*
+!.env.example
+
+# Logs
 *.log

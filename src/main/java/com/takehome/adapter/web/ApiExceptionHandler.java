@@ -3,6 +3,7 @@ package com.takehome.adapter.web;
 import com.takehome.application.CurrencyChangeNotAllowedException;
 import com.takehome.application.InvalidSummaryRangeException;
 import com.takehome.application.ShiftNotFoundException;
+import com.takehome.application.ShiftGrossLimitExceededException;
 import com.takehome.application.WorkerProfileNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
@@ -21,6 +22,11 @@ public class ApiExceptionHandler {
     @ExceptionHandler(ShiftNotFoundException.class)
     ResponseEntity<ProblemDetail> shiftNotFound(ShiftNotFoundException exception) {
         return problem(HttpStatus.NOT_FOUND, "shift_not_found", exception.getMessage());
+    }
+
+    @ExceptionHandler(ShiftGrossLimitExceededException.class)
+    ResponseEntity<ProblemDetail> shiftGrossLimit(ShiftGrossLimitExceededException exception) {
+        return problem(HttpStatus.BAD_REQUEST, "shift_gross_limit_exceeded", exception.getMessage());
     }
 
     @ExceptionHandler(CurrencyChangeNotAllowedException.class)

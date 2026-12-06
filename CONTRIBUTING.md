@@ -12,6 +12,8 @@ Thanks for contributing. Keep changes small, testable, and aligned with the prod
 
 Follow the [README local setup](README.md#run-locally) to start MySQL and Keycloak. The development realm credentials are local-only and must not be reused outside development.
 
+The React web UI lives in `ui/` and uses npm. Follow [ui/README.md](ui/README.md) for browser client configuration and the local frontend commands.
+
 ## Code and data changes
 
 - Keep domain calculations independent of Spring MVC, JPA entities, and MySQL-specific code. Put persistence behavior behind application ports and adapters.
@@ -19,6 +21,8 @@ Follow the [README local setup](README.md#run-locally) to start MySQL and Keyclo
 - Keep API validation at the HTTP boundary and protect the same invariants in the domain where they affect business calculations.
 - Use `BigDecimal` for money and preserve the documented date, currency, and rate semantics.
 - Treat the `karate` profile's mock bearer tokens and H2 database as test-only. Production authentication remains Keycloak OIDC.
+- Keep UI labels person-first and format amounts from the saved profile currency. Do not store access tokens in local storage.
+- Responsive behavior is required for every UI change. Check narrow phone, tablet, laptop, and wide desktop layouts and current Chrome, Firefox, Safari, and Edge.
 
 ## Tests
 
@@ -29,6 +33,14 @@ Follow the [README local setup](README.md#run-locally) to start MySQL and Keyclo
   ```sh
   mvn test
   mvn -Pkarate test
+  ```
+
+- For frontend changes, also run:
+
+  ```sh
+  cd ui
+  npm run build
+  npm run lint
   ```
 
 - MySQL Testcontainers tests require Docker. The Karate profile uses H2 and mock tokens and does not validate real Keycloak signatures.
